@@ -33,27 +33,58 @@ Press **Esc** in either the learning area or the training yard and choose **Boar
 - **Horace:** the Battleschool trainee follows you and carries a boar spear. A second boar breaks from the thicket and goes straight for him. Keep Horace alive: if he goes down, the hunt fails. Rescuing him and finishing quickly add a protection bonus and a time bonus; the second boar is worth 400.
 - **Ranks:** Novice, Hunter, Ranger, Greencloak. The best score is saved in `user://greencloak_boar_hunt.cfg`.
 
-## Requirements
+## Build, install, and run
 
-- Omarchy / Arch Linux
-- Godot 4.7+ (`sudo pacman -S godot`)
+### Requirements
 
-## Run
+- [Godot Engine](https://godotengine.org/) 4.x (the project targets Godot 4.8; Godot 4.7+ is sufficient as noted below)
+- On Omarchy / Arch Linux: `sudo pacman -S godot`
+
+No external assets or build steps are required beyond Godot itself — all art is generated at runtime.
+
+### Get the source
 
 ```bash
-cd ~/Work/greencloak
+git clone https://github.com/jlincoln2007-dev/greencloak.git
+cd greencloak
+```
+
+### Run from source
+
+Run directly with the helper script:
+
+```bash
 ./run.sh
 ```
 
-## macOS build
+Or launch with Godot explicitly:
 
-The macOS app can be exported from Linux (universal binary: Intel + Apple Silicon) once the Godot 4.7.2 export templates are installed:
+```bash
+godot --path .
+```
+
+Both commands start the game at the main scene (`scenes/main.tscn`).
+
+### Build / export
+
+This repository does not include Godot export presets (`export_presets.cfg`). To produce a standalone build, open the project in the Godot editor and configure an export preset for your target platform, or create one and export from the command line. Export templates matching your Godot version must be installed first.
+
+**macOS (example):** once a `macOS` export preset exists and Godot 4.7.2 export templates are installed, you can export a universal binary (Intel + Apple Silicon) from Linux:
 
 ```bash
 godot --headless --path . --export-release "macOS" build/macos/Greencloak.zip
 ```
 
 The zip contains an unsigned `Greencloak.app`. Because it is not signed or notarized, macOS Gatekeeper will refuse it on first launch: right-click the app and choose **Open**, or run `xattr -dr com.apple.quarantine Greencloak.app`. Signing and notarization require a Mac with an Apple developer certificate.
+
+**Web:** a prebuilt web export is included in `build/web/`. Serve that directory with a local static web server (required for WebAssembly/module loading), then open the served `index.html` in a browser. For example:
+
+```bash
+python -m http.server -d build/web 8080
+# then open http://localhost:8080
+```
+
+To rebuild the web export yourself, add a `Web` export preset in Godot and export to `build/web/`.
 
 ## Controls
 
