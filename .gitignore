@@ -7,5 +7,6 @@ export_presets.cfg
 *.zip
 *.tar.gz
 *.pck
+!build/web/*.pck
 *.tmp
 *~
